@@ -13,7 +13,7 @@ insert into auth.users (
 
 update public.profiles set display_name = 'Lernkonto Alpha'
 where user_id = '30000000-0000-4000-8000-000000000003';
-update public.profiles set display_name = 'Lernkonto Beta'
+update public.profiles set display_name = 'Lernkonto Beta', profile_visibility = 'public'
 where user_id = '40000000-0000-4000-8000-000000000004';
 
 select ok(
