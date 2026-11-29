@@ -1,6 +1,6 @@
 begin;
 
-select plan(7);
+select plan(9);
 
 insert into auth.users (
   id, email, aud, role, email_confirmed_at,
@@ -52,6 +52,13 @@ select throws_ok(
   'Closed poll no longer accepts votes'
 );
 reset role;
+
+select is((select count(*)::integer from cron.job
+  where jobname = 'vocalatinum-purge-expired-group-messages'), 1,
+  'Automatic chat retention cleanup job is installed exactly once');
+select is((select schedule from cron.job
+  where jobname = 'vocalatinum-purge-expired-group-messages'),
+  '15 3 * * *', 'Chat retention cleanup is scheduled daily at 03:15 UTC');
 
 select * from finish();
 rollback;
